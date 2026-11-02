@@ -35,6 +35,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->name('register.store');
 });
 
+<<<<<<< HEAD
 // hanya untuk yang SUDAH login (jika belum, diarahkan ke halaman login)
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -56,3 +57,13 @@ Route::middleware('auth')->group(function () {
         Route::resource('katalog', KatalogController::class)->except('show');   // Eloquent
     });
 });
+=======
+//route guest
+Route::get('/guest',[GuestController::class,'index'])->name('guest');
+
+Route::prefix('guest')->group(function () {
+    Route::resource('login', LoginController::class);
+});
+
+
+>>>>>>> 3d94094d29a0be5ca8a99ee5eb1c419cd01967b5
