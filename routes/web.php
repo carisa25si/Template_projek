@@ -7,6 +7,7 @@ use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\DiskonController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -21,17 +22,30 @@ Route::get('/question', function () {
 
 Route::post('/question/store', [QuestionController::class, 'store'])->name('question.store');
 
-// route admin
-Route::get('/admin',[AdminController::class,'index'])->name('dashboard');
+// route guest (Home, Login, Register)
+Route::get('/guest', [GuestController::class, 'index'])->name('home');
 
-// route resource admin (CRUD): URL /admin/pelanggan, /admin/produk, /admin/diskon, /admin/user
-// nama route tetap: pelanggan.index, produk.create, diskon.edit, dst.
-Route::prefix('admin')->group(function () {
-    Route::resource('pelanggan', PelangganController::class);
-    Route::resource('produk', ProdukController::class);
-    Route::resource('diskon', DiskonController::class);
-    Route::resource('user', UserController::class);
+// hanya untuk yang BELUM login (jika sudah login, diarahkan ke dashboard)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
 });
 
-//route guest
-Route::get('/guest',[GuestController::class,'index']);
+// hanya untuk yang SUDAH login (jika belum, diarahkan ke halaman login)
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // route admin
+    Route::get('/admin', [AdminController::class, 'index'])->name('dashboard');
+
+    // route resource admin (CRUD): URL /admin/pelanggan, /admin/produk, /admin/diskon, /admin/user
+    // nama route tetap: pelanggan.index, produk.create, diskon.edit, dst.
+    Route::prefix('admin')->group(function () {
+        Route::resource('pelanggan', PelangganController::class);
+        Route::resource('produk', ProdukController::class);
+        Route::resource('diskon', DiskonController::class);
+        Route::resource('user', UserController::class);
+    });
+});

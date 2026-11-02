@@ -12,7 +12,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // belum login lalu membuka halaman admin -> ke halaman login + alert
+        $middleware->redirectGuestsTo(function (Request $request) {
+            $request->session()->flash('error', 'Silakan login terlebih dahulu.');
+            return route('login');
+        });
+
+        // sudah login lalu membuka /login atau /register -> ke dashboard
+        $middleware->redirectUsersTo(fn () => route('dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
