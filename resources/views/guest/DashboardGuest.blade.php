@@ -22,28 +22,29 @@
     <section class="categories container" id="categories">
       <div class="section-head"><div><h2>Belanja berdasarkan kategori</h2><p>Pilih koleksi yang paling cocok dengan gayamu.</p></div><a href="#products" class="text-link">Lihat semua <i class="fa-solid fa-arrow-right"></i></a></div>
       <div class="category-grid">
-        <a href="#products" class="category-card" data-category="women"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Fashion wanita"><div class="category-label"><small>Koleksi terbaru</small><h3>Women's</h3></div></a>
-        <a href="#products" class="category-card" data-category="accessories"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Aksesori"><div class="category-label"><small>Detail yang berarti</small><h3>Accessories</h3></div></a>
-        <a href="#products" class="category-card" data-category="men"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=700&q=80" alt="Fashion pria"><div class="category-label"><small>Gaya sehari-hari</small><h3>Men's</h3></div></a>
+        {{-- Partial: tiap kategori dari Query Builder (GuestController) --}}
+        @forelse ($kategoris as $kategori)
+          @include('guest.partials._kategori-card', ['kategori' => $kategori])
+        @empty
+          <p>Belum ada kategori. Tambahkan lewat menu Kategori di halaman admin.</p>
+        @endforelse
       </div>
     </section>
 
     <section class="products-section container" id="products">
       <div class="section-head"><div><h2>Produk pilihan</h2><p>Favorit pelanggan, siap melengkapi penampilanmu.</p></div>
-        <div class="filters" role="group" aria-label="Filter produk">
-          <button class="filter-btn active" data-filter="all">Semua</button><button class="filter-btn" data-filter="women">Wanita</button><button class="filter-btn" data-filter="accessories">Aksesori</button><button class="filter-btn" data-filter="men">Pria</button>
-        </div>
+        @include('guest.partials._produk-filter')
       </div>
+      @include('guest.partials._produk-cari')
       <div class="product-grid" id="productGrid">
-        <article class="product-card" data-category="men"><div class="product-image"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=650&q=80" alt="Jam tangan minimalis"><span class="tag">Sale</span><button class="heart" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button></div><div class="product-info"><div class="product-type">Lifestyle</div><h3 class="product-name">Classic Minimal Watch</h3><div class="price">Rp349.000 <span class="old-price">Rp429.000</span></div><button class="add-btn">Tambah ke keranjang</button></div></article>
-        <article class="product-card" data-category="women"><div class="product-image"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=650&q=80" alt="Tas wanita"><span class="tag new">Baru</span><button class="heart" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button></div><div class="product-info"><div class="product-type">Tas</div><h3 class="product-name">Everyday Shoulder Bag</h3><div class="price">Rp279.000</div><button class="add-btn">Tambah ke keranjang</button></div></article>
-        <article class="product-card" data-category="accessories"><div class="product-image"><img src="https://images.unsplash.com/photo-1509319117193-57bab727e09d?auto=format&fit=crop&w=650&q=80" alt="Kacamata hitam"><button class="heart" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button></div><div class="product-info"><div class="product-type">Aksesori</div><h3 class="product-name">Everyday Sunglasses</h3><div class="price">Rp159.000</div><button class="add-btn">Tambah ke keranjang</button></div></article>
-        <article class="product-card" data-category="women"><div class="product-image"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=650&q=80" alt="Pakaian wanita"><span class="tag">Best seller</span><button class="heart" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button></div><div class="product-info"><div class="product-type">Fashion</div><h3 class="product-name">Soft Neutral Outfit</h3><div class="price">Rp299.000</div><button class="add-btn">Tambah ke keranjang</button></div></article>
-        <article class="product-card" data-category="men"><div class="product-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=650&q=80" alt="Jaket kasual"><button class="heart" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button></div><div class="product-info"><div class="product-type">Fashion pria</div><h3 class="product-name">Casual Streetwear</h3><div class="price">Rp389.000</div><button class="add-btn">Tambah ke keranjang</button></div></article>
-        <article class="product-card" data-category="accessories"><div class="product-image"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=650&q=80" alt="Perhiasan minimalis"><span class="tag new">Baru</span><button class="heart" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button></div><div class="product-info"><div class="product-type">Perhiasan</div><h3 class="product-name">Golden Simple Necklace</h3><div class="price">Rp129.000</div><button class="add-btn">Tambah ke keranjang</button></div></article>
-        <article class="product-card" data-category="women"><div class="product-image"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=650&q=80" alt="Sepatu wanita"><button class="heart" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button></div><div class="product-info"><div class="product-type">Footwear</div><h3 class="product-name">Daily Comfort Shoes</h3><div class="price">Rp319.000</div><button class="add-btn">Tambah ke keranjang</button></div></article>
-        <article class="product-card" data-category="men"><div class="product-image"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=650&q=80" alt="Kaos basic"><button class="heart" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button></div><div class="product-info"><div class="product-type">Essentials</div><h3 class="product-name">Everyday Basic Tee</h3><div class="price">Rp119.000</div><button class="add-btn">Tambah ke keranjang</button></div></article>
+        {{-- Partial: tiap produk dari Eloquent (GuestController) --}}
+        @forelse ($produks as $item)
+          @include('guest.partials._produk-card', ['item' => $item])
+        @empty
+          <p>Produk tidak ditemukan.</p>
+        @endforelse
       </div>
+      @include('guest.partials._pagination', ['paginator' => $produks])
     </section>
 
     <section class="deal" id="deal"><div class="container deal-inner">
@@ -72,28 +73,6 @@
 
 @push('scripts')
 <script>
-
-    document.querySelectorAll('.filter-btn').forEach(button => {
-      button.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-        const filter = button.dataset.filter;
-        document.querySelectorAll('.product-card').forEach(card => {
-          card.style.display = filter === 'all' || card.dataset.category === filter ? '' : 'none';
-        });
-      });
-    });
-    document.querySelectorAll('.category-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const filter = card.dataset.category;
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.filter === filter);
-        });
-        document.querySelectorAll('.product-card').forEach(item => {
-          item.style.display = item.dataset.category === filter ? '' : 'none';
-        });
-      });
-    });
 
     let cart = 0;
     const cartCount = document.getElementById('cartCount');

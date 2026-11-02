@@ -7,6 +7,8 @@ use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\DiskonController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,12 +42,17 @@ Route::middleware('auth')->group(function () {
     // route admin
     Route::get('/admin', [AdminController::class, 'index'])->name('dashboard');
 
-    // route resource admin (CRUD): URL /admin/pelanggan, /admin/produk, /admin/diskon, /admin/user
+    // route resource admin (CRUD): URL /admin/pelanggan, /admin/produk, /admin/diskon, /admin/user, /admin/kategori, /admin/katalog
     // nama route tetap: pelanggan.index, produk.create, diskon.edit, dst.
     Route::prefix('admin')->group(function () {
         Route::resource('pelanggan', PelangganController::class);
         Route::resource('produk', ProdukController::class);
         Route::resource('diskon', DiskonController::class);
         Route::resource('user', UserController::class);
+
+        // CRUD baru yang saling berelasi (katalogs.kategori_id -> kategoris.id)
+        // dan datanya tampil di halaman Guest:
+        Route::resource('kategori', KategoriController::class)->except('show'); // Query Builder
+        Route::resource('katalog', KatalogController::class)->except('show');   // Eloquent
     });
 });

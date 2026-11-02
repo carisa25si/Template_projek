@@ -1,0 +1,29 @@
+PERBAIKAN ROUTE ADMIN DAN GUEST - JOYMAKER
+
+PERUBAHAN:
+1. Login mengarahkan admin ke /admin dan guest ke /guest.
+2. Route CRUD admin sekarang berada di bawah middleware AdminOnly.
+3. Guest yang mencoba membuka /admin akan diarahkan ke /guest.
+4. Admin yang membuka /guest akan diarahkan ke /admin.
+5. Nama route dashboard admin menjadi admin.dashboard.
+6. Perbaikan lokasi layout DashboardAdmin: admin.layouts.app.
+7. Registrasi akun baru otomatis memiliki role guest.
+
+CARA MEMASANG:
+1. Ekstrak ZIP ini.
+2. Salin folder/file project ke folder project Laravel kamu (atau buka folder laravel-web hasil ekstrak di VS Code).
+3. Jika menggunakan project/database lama, backup database terlebih dahulu.
+4. Buka terminal pada folder project, jalankan:
+   php artisan migrate
+   php artisan optimize:clear
+   php artisan route:list
+
+PENTING - MENJADIKAN AKUN SEBAGAI ADMIN:
+Semua akun lama dan akun yang baru daftar akan memiliki role guest.
+Untuk menjadikan akun tertentu sebagai admin, buka phpMyAdmin > database project > tabel users > Edit akun yang diinginkan > ubah kolom role menjadi admin > Simpan.
+
+Atau jalankan SQL (ganti email dengan email akun admin kamu):
+UPDATE users SET role = 'admin' WHERE email = 'email-admin@contoh.com';
+
+AKUN ADMIN:
+Gunakan akun yang role-nya sudah diubah menjadi admin. Jangan membagikan password akun.
