@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\CheckIsLogin;
+use App\Http\Middleware\CheckRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,14 +14,23 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // belum login lalu membuka halaman admin -> ke halaman login + alert
+        $middleware->alias([
+            'checkislogin' => CheckIsLogin::class,
+            'checkrole'    => CheckRole::class,
+        ]);
+
+        // belum login lalu membuka halaman terproteksi -> ke halaman login + alert
         $middleware->redirectGuestsTo(function (Request $request) {
             $request->session()->flash('error', 'Silakan login terlebih dahulu.');
             return route('login');
         });
 
-        // sudah login lalu membuka /login atau /register -> ke dashboard
-        $middleware->redirectUsersTo(fn () => route('dashboard'));
+        // sudah login lalu membuka /login atau /register -> arahkan sesuai role
+        $middleware->redirectUsersTo(function (Request $request) {
+            return $request->user()?->canAccessAdmin()
+                ? route('dashboard')
+                : route('home');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

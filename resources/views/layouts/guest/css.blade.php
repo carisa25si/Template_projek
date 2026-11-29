@@ -146,4 +146,27 @@
     .btn-block{width:100%}
     .auth-foot{text-align:center;font-size:13px;color:var(--muted);margin-top:22px}
     .auth-foot a{color:var(--accent);font-weight:700}
+
+    /* ===== tambahan: dropdown profil & notifikasi di header guest ===== */
+    .bell-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:#111827}
+    .notif-dot{position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:50%;background:#dc2626;border:1.5px solid #fff}
+    .profile-dropdown-wrap{position:relative}
+    .profile-trigger-btn{display:inline-flex;align-items:center;gap:9px;background:transparent;border:0;padding:4px 6px;border-radius:999px;color:#111827;font-size:14px;font-weight:600}
+    .profile-trigger-btn:hover{background:#f5f4f0}
+    .profile-avatar-img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+    .profile-name{max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .profile-menu{display:none;position:absolute;right:0;top:calc(100% + 10px);min-width:240px;background:#fff;border:1px solid #eef0f4;border-radius:12px;box-shadow:0 12px 30px rgba(15,23,42,.12);padding:8px 0;z-index:100}
+    .profile-menu.open{display:block}
+    .profile-menu-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 18px;background:transparent;border:0;text-align:left;font-size:14px;color:#374151;transition:background .15s}
+    .profile-menu-item i{width:18px;text-align:center;color:#9ca3af;font-size:15px}
+    a.profile-menu-item:hover,button.profile-menu-item:hover{background:#f8fafc}
+    .profile-menu-meta{cursor:default;color:#4b5563;font-size:13px;word-break:break-all}
+    .profile-menu-divider{height:1px;background:#eef0f4;margin:6px 0}
+    .profile-logout-form{margin:0}
+    .profile-menu-logout{color:#dc2626;font-weight:600}
+    .profile-menu-logout i{color:#dc2626}
+    .profile-card{max-width:680px;margin:auto;background:#fff;border:1px solid var(--line);padding:34px 36px}
+    .profile-card-head{display:flex;align-items:center;gap:16px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+    .profile-role-badge{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;background:#f3f4f6;color:#374151;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+    @media(max-width:680px){.profile-name{display:none}}
   </style>

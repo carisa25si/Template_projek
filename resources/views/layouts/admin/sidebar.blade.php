@@ -10,9 +10,12 @@
     <a class="side-link" href="{{ route('dashboard') }}#revenue"><i class="bi bi-graph-up-arrow"></i>Analytics</a>
     <a class="side-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}" href="{{ route('pelanggan.index') }}"><i class="bi bi-people"></i>Pelanggan</a>
     <a class="side-link {{ request()->routeIs('diskon.*') ? 'active' : '' }}" href="{{ route('diskon.index') }}"><i class="bi bi-percent"></i>Diskon</a>
-    <a class="side-link {{ request()->routeIs('user.*') ? 'active' : '' }}" href="{{ route('user.index') }}"><i class="bi bi-person-badge"></i>User</a>
+    @if (Auth::check() && Auth::user()->canManageUsers())
+        <a class="side-link {{ request()->routeIs('user.*') ? 'active' : '' }}" href="{{ route('user.index') }}"><i class="bi bi-person-badge"></i>User</a>
+    @endif
     <div class="nav-caption mt-3">Pengaturan</div>
-    <a class="side-link" href="#"><i class="bi bi-gear"></i>Settings</a>
-    <a class="side-link" href="#"><i class="bi bi-question-circle"></i>Help center</a>
+    <a class="side-link {{ request()->routeIs('profile.index') ? 'active' : '' }}" href="{{ route('profile.index') }}"><i class="bi bi-person-circle"></i>My Profile</a>
+    <a class="side-link {{ request()->routeIs('profile.settings') ? 'active' : '' }}" href="{{ route('profile.settings') }}"><i class="bi bi-gear"></i>Settings</a>
+    <a class="side-link" href="{{ route('home') }}"><i class="bi bi-shop"></i>Lihat Toko</a>
     <div class="sidebar-bottom"><i class="bi bi-shield-check me-1"></i> E-commerce Admin<br><span class="ms-4">Dashboard v1.0</span></div>
 </aside>

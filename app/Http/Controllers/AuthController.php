@@ -27,6 +27,10 @@ class AuthController extends Controller
      */
     public function showLogin()
     {
+        if (Auth::check()) {
+            return redirect()->route(Auth::user()->canAccessAdmin() ? 'dashboard' : 'home');
+        }
+
         return view('guest.login');
     }
 
@@ -42,12 +46,20 @@ class AuthController extends Controller
 
         // Auth::attempt() mencari user berdasarkan email, lalu membandingkan
         // password dengan hash di database (Hash::check).
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             // ganti session id setelah login (mencegah session fixation)
             $request->session()->regenerate();
 
-            return redirect()->intended(route('dashboard'))
-                ->with('success', 'Login berhasil! Selamat datang, ' . Auth::user()->name . '.');
+            // simpan waktu login terakhir di session (materi Pertemuan 11)
+            session(['last_login' => now()]);
+
+            $user = Auth::user();
+            $redirect = $user->canAccessAdmin()
+                ? redirect()->intended(route('dashboard'))
+                : redirect()->route('home');
+
+            return $redirect
+                ->with('success', 'Login berhasil! Selamat datang, ' . $user->name . '.');
         }
 
         // Gagal: kembali ke form, email tetap terisi, password tidak ikut dikembalikan.
@@ -62,6 +74,10 @@ class AuthController extends Controller
      */
     public function showRegister()
     {
+        if (Auth::check()) {
+            return redirect()->route(Auth::user()->canAccessAdmin() ? 'dashboard' : 'home');
+        }
+
         return view('guest.register');
     }
 
@@ -79,6 +95,7 @@ class AuthController extends Controller
         $data['name']     = $request->name;
         $data['email']    = $request->email;
         $data['password'] = Hash::make($request->password);
+        $data['role']     = 'guest';
 
         User::create($data);
 

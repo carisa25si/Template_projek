@@ -20,6 +20,7 @@ class UserController extends Controller
         'email'     => 'Format :attribute tidak valid.',
         'unique'    => ':attribute sudah terdaftar.',
         'confirmed' => 'Konfirmasi password tidak sama.',
+        'in'        => ':attribute tidak valid.',
     ];
 
     /**
@@ -47,12 +48,14 @@ class UserController extends Controller
         $request->validate([
             'name'     => 'required|string|max:100',
             'email'    => 'required|email|unique:users,email',
+            'role'     => ['required', Rule::in(User::ROLES)],
             'password' => 'required|min:8|confirmed',
         ], $this->pesan);
 
         //dd($request->all());
         $data['name']     = $request->name;
         $data['email']    = $request->email;
+        $data['role']     = $request->role;
         $data['password'] = Hash::make($request->password);
 
         User::create($data);
@@ -88,12 +91,14 @@ class UserController extends Controller
             'name'     => 'required|string|max:100',
             // email harus unik, kecuali milik user ini sendiri
             'email'    => ['required', 'email', Rule::unique('users', 'email')->ignore($id)],
+            'role'     => ['required', Rule::in(User::ROLES)],
             // saat edit, password boleh dikosongkan (berarti tidak diubah)
             'password' => 'nullable|min:8|confirmed',
         ], $this->pesan);
 
         $user->name  = $request->name;
         $user->email = $request->email;
+        $user->role  = $request->role;
 
         if ($request->filled('password')) {
             $user->password = Hash::make($request->password);

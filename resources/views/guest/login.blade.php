@@ -26,6 +26,10 @@
                         <div class="invalid-text">{{ $message }}</div>
                     @enderror
                 </div>
+                <div class="form-group" style="display:flex;align-items:center;gap:8px;margin-bottom:20px">
+                    <input type="checkbox" id="remember" name="remember" value="1" style="width:auto">
+                    <label for="remember" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:13px">Remember me</label>
+                </div>
                 <button type="submit" class="btn btn-block">Login</button>
             </form>
 

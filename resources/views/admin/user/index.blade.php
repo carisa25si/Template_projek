@@ -31,6 +31,7 @@
                     <th>Name</th>
                     <th>Email</th>
                     <th>Password</th>
+                    <th>Role</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -40,6 +41,7 @@
                         <td>{{ $item->name }}</td>
                         <td>{{ $item->email }}</td>
                         <td class="text-break" style="max-width:320px">{{ $item->password }}</td>
+                        <td><span class="badge-soft bg-soft-blue">{{ $item->role ?? 'guest' }}</span></td>
                         <td class="text-nowrap">
                             <a href="{{ route('user.edit', $item->id) }}" class="btn btn-info btn-sm text-white">
                                 <i class="bi bi-pencil-square me-1"></i>Edit
@@ -56,7 +58,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4" class="text-center text-secondary py-4">Belum ada data user.</td>
+                        <td colspan="5" class="text-center text-secondary py-4">Belum ada data user.</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -105,4 +105,6 @@
     .btn-primary { background: var(--primary); border-color: var(--primary); }
     .btn-primary:hover { background: #5448d8; border-color: #5448d8; }
     .btn { border-radius: 9px; }
+    .profile-trigger::after { display: none; }
+    .profile-trigger:focus { box-shadow: none; }
   </style>
