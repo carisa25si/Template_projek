@@ -144,6 +144,10 @@
     .form-control.is-invalid{border-color:var(--accent)}
     .invalid-text{color:var(--accent);font-size:12px;margin-top:6px}
     .btn-block{width:100%}
+    .auth-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+    .auth-divider:before,.auth-divider:after{content:"";flex:1;height:1px;background:var(--line)}
+    .btn-google{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .btn-google:hover{background:#f5f4f0;color:var(--ink)}
     .auth-foot{text-align:center;font-size:13px;color:var(--muted);margin-top:22px}
     .auth-foot a{color:var(--accent);font-weight:700}
 

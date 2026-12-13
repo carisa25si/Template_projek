@@ -34,7 +34,7 @@
                     </li>
                     <li>
                         <span class="dropdown-item-text d-flex align-items-center gap-2 py-2 px-3 text-secondary small">
-                            <i class="bi bi-gear-fill text-secondary fs-6"></i>
+                            <i class="bi bi-life-preserver text-secondary fs-6"></i>
                             <span class="text-truncate">{{ session('last_login') ?? '-' }}</span>
                         </span>
                     </li>

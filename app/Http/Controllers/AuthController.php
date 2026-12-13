@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Notifications\WelcomeUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
@@ -100,6 +103,51 @@ class AuthController extends Controller
         User::create($data);
 
         return redirect()->route('login')->with('success', 'Registrasi berhasil! Silakan login.');
+    }
+
+    /**
+     * Redirect ke halaman autentikasi Google (Socialite).
+     */
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+    /**
+     * Tangani callback dari Google OAuth, autentikasi user, lalu redirect sesuai role.
+     */
+    public function handleGoogleCallback(Request $request)
+    {
+        try {
+            $googleUser = Socialite::driver('google')->user();
+        } catch (\Throwable $e) {
+            return redirect()->route('login')
+                ->with('error', 'Login dengan Google gagal atau dibatalkan.');
+        }
+
+        $email = $googleUser->getEmail();
+        $user = User::where('email', $email)->first();
+
+        if (! $user) {
+            $user = User::create([
+                'name'     => $googleUser->getName() ?: $googleUser->getNickname() ?: 'Google User',
+                'email'    => $email,
+                'password' => Hash::make(Str::random(24)),
+                'role'     => 'guest',
+            ]);
+
+            $user->notify(new WelcomeUser());
+        }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+        session(['last_login' => now()]);
+
+        $redirect = $user->canAccessAdmin()
+            ? redirect()->intended(route('dashboard'))
+            : redirect()->route('home');
+
+        return $redirect->with('success', 'Login Google berhasil! Selamat datang, ' . $user->name . '.');
     }
 
     /**

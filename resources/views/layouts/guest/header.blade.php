@@ -42,7 +42,7 @@
                             </a>
                         @endif
                         <div class="profile-menu-item profile-menu-meta">
-                            <i class="fa-solid fa-gear"></i>
+                            <i class="fa-solid fa-life-ring"></i>
                             <span>{{ session('last_login') ?? '-' }}</span>
                         </div>
                         <div class="profile-menu-divider"></div>

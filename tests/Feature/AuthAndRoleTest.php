@@ -3,8 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Notifications\WelcomeUser;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
+use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\User as SocialiteUser;
+use Mockery;
 use Tests\TestCase;
 
 class AuthAndRoleTest extends TestCase
@@ -96,6 +101,8 @@ class AuthAndRoleTest extends TestCase
 
     public function test_super_admin_can_create_user_with_role(): void
     {
+        Notification::fake();
+
         $superAdmin = User::factory()->create(['role' => 'Super Admin']);
 
         $response = $this->actingAs($superAdmin)->post('/admin/user', [
@@ -111,6 +118,54 @@ class AuthAndRoleTest extends TestCase
             'email' => 'mitra@example.com',
             'role'  => 'mitra',
         ]);
+
+        $created = User::where('email', 'mitra@example.com')->first();
+        Notification::assertSentTo($created, WelcomeUser::class, function (WelcomeUser $notification) use ($created) {
+            $mail = $notification->toMail($created);
+
+            return $mail->subject === 'Selamat Datang, Staff Mitra!'
+                && in_array('Nama: Staff Mitra', $mail->introLines, true)
+                && in_array('Email: mitra@example.com', $mail->introLines, true);
+        });
+    }
+
+    public function test_google_socialite_redirect_and_callback_logs_in_user(): void
+    {
+        Notification::fake();
+
+        $provider = Mockery::mock('Laravel\Socialite\Contracts\Provider');
+        $provider->shouldReceive('redirect')
+            ->once()
+            ->andReturn(redirect('https://accounts.google.com/o/oauth2/auth'));
+
+        $googleUser = (new SocialiteUser())->map([
+            'id'       => '1234567890',
+            'name'     => 'Siti Google',
+            'email'    => 'siti.google@example.com',
+            'nickname' => 'siti',
+        ]);
+
+        $provider->shouldReceive('user')
+            ->once()
+            ->andReturn($googleUser);
+
+        Socialite::shouldReceive('driver')
+            ->with('google')
+            ->twice()
+            ->andReturn($provider);
+
+        $this->get('/auth/redirect-google')
+            ->assertRedirect('https://accounts.google.com/o/oauth2/auth');
+
+        $callback = $this->get('/google/callback');
+        $callback->assertRedirect(route('home'));
+
+        $user = User::where('email', 'siti.google@example.com')->first();
+        $this->assertNotNull($user);
+        $this->assertSame('guest', $user->role);
+        $this->assertAuthenticatedAs($user);
+        $this->assertNotNull(session('last_login'));
+        Notification::assertSentTo($user, WelcomeUser::class);
     }
 
     public function test_profile_pages_and_post_logout_work_for_admin_and_guest(): void

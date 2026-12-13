@@ -33,6 +33,11 @@
                 <button type="submit" class="btn btn-block">Login</button>
             </form>
 
+            <div class="auth-divider"><span>atau</span></div>
+            <a href="{{ route('redirect.google') }}" class="btn btn-google btn-block">
+                <i class="fa-brands fa-google"></i> Login with Google
+            </a>
+
             <p class="auth-foot">Belum punya akun? <a href="{{ route('register') }}">Register</a></p>
         </div>
     </div>
