@@ -10,13 +10,16 @@ use Illuminate\Validation\Rule;
 class ProfileController extends Controller
 {
     private array $pesan = [
-        'required'  => ':attribute wajib diisi.',
-        'string'    => ':attribute harus berupa teks.',
-        'max'       => ':attribute maksimal :max karakter.',
-        'min'       => ':attribute minimal :min karakter.',
-        'email'     => 'Format :attribute tidak valid.',
-        'unique'    => ':attribute sudah terdaftar.',
-        'confirmed' => 'Konfirmasi password tidak sama.',
+        'required'   => ':attribute wajib diisi.',
+        'string'     => ':attribute harus berupa teks.',
+        'max'        => ':attribute maksimal :max karakter.',
+        'min'        => ':attribute minimal :min karakter.',
+        'email'      => 'Format :attribute tidak valid.',
+        'unique'     => ':attribute sudah terdaftar.',
+        'confirmed'  => 'Konfirmasi password tidak sama.',
+        'image'      => ':attribute harus berupa file gambar.',
+        'mimes'      => ':attribute harus berformat jpg, jpeg, png, atau webp.',
+        'avatar.max' => 'Ukuran foto profil maksimal 2 MB.',
     ];
 
     /**
@@ -46,6 +49,7 @@ class ProfileController extends Controller
             'name'     => 'required|string|max:100',
             'email'    => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => 'nullable|min:8|confirmed',
+            'avatar'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ], $this->pesan);
 
         $user->name  = $request->name;
@@ -53,6 +57,10 @@ class ProfileController extends Controller
 
         if ($request->filled('password')) {
             $user->password = Hash::make($request->password);
+        }
+
+        if ($request->hasFile('avatar')) {
+            $user->replaceAvatar($request->file('avatar'));
         }
 
         $user->save();

@@ -8,7 +8,7 @@
     <div class="col-lg-4">
         <div class="panel">
             <div class="panel-body text-center">
-                <img src="{{ $user->avatar ? asset($user->avatar) : asset('adminassets/images/avatar/avatar-1.jpg') }}" alt="{{ $user->name }}" width="88" height="88" class="rounded-circle object-fit-cover border mb-3">
+                <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}" width="88" height="88" class="rounded-circle object-fit-cover border mb-3">
                 <h5 class="fw-bold mb-1">{{ $user->name }}</h5>
                 <div class="text-secondary small mb-2">{{ $user->email }}</div>
                 <span class="badge-soft bg-soft-blue">{{ $user->role ?? 'guest' }}</span>
@@ -25,9 +25,17 @@
         <div class="panel">
             <div class="panel-body">
                 <h5 class="fw-bold mb-3">{{ $tab === 'settings' ? 'Pengaturan Akun' : 'Detail Profil' }}</h5>
-                <form action="{{ route('profile.update') }}" method="POST">
+                <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
+                    <div class="mb-3">
+                        <label for="avatar" class="form-label">Update Photo Profile</label>
+                        <input type="file" id="avatar" name="avatar" accept="image/*" class="form-control @error('avatar') is-invalid @enderror">
+                        <div class="form-text">Format: JPG, JPEG, PNG, WEBP (maks. 2 MB).</div>
+                        @error('avatar')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
                     <div class="mb-3">
                         <label for="name" class="form-label">Name</label>
                         <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}" class="form-control @error('name') is-invalid @enderror">

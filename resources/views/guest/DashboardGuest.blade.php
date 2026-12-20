@@ -99,6 +99,26 @@
         icon.classList.toggle('fa-solid');
       });
     });
+
+    // Slider multi-gambar pada kartu produk guest
+    document.querySelectorAll('[data-gallery]').forEach(gallery => {
+      const slides = gallery.querySelectorAll('.gallery-slide');
+      if (slides.length <= 1) return;
+      const dots = gallery.querySelectorAll('[data-gallery-dot]');
+      const counter = gallery.querySelector('[data-gallery-count]');
+      let current = 0;
+
+      function showSlide(nextIdx) {
+        current = (nextIdx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+        if (counter) counter.textContent = `${current + 1}/${slides.length}`;
+      }
+
+      gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => showSlide(current - 1));
+      gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => showSlide(current + 1));
+      dots.forEach(dot => dot.addEventListener('click', () => showSlide(Number(dot.dataset.galleryDot))));
+    });
     document.getElementById('newsletterForm').addEventListener('submit', event => {
       event.preventDefault();
       showToast('Terima kasih! Email kamu sudah tercatat untuk demo ini.');

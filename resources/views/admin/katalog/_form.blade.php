@@ -49,10 +49,35 @@
         @error('label') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
     <div class="col-md-8">
-        <label for="gambar_url" class="form-label">URL gambar</label>
+        <label for="gambar_url" class="form-label">URL gambar (opsional)</label>
         <input type="url" id="gambar_url" name="gambar_url" value="{{ old('gambar_url', $katalog?->gambar_url) }}"
                class="form-control @error('gambar_url') is-invalid @enderror" placeholder="https://...">
         @error('gambar_url') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
+    <div class="col-12">
+        <label for="images" class="form-label">Upload Gambar Produk (Multiple File)</label>
+        <input type="file" id="images" name="images[]" multiple accept="image/*"
+               class="form-control @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror">
+        <div class="form-text">Bisa pilih lebih dari 1 gambar sekaligus. Format: JPG, JPEG, PNG, WEBP (maks. 2 MB per file).</div>
+        @error('images') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
+        @error('images.*') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
+
+        @if ($katalog && $katalog->images->isNotEmpty())
+            <div class="mt-3">
+                <div class="form-label mb-2">Gambar tersimpan saat ini (centang untuk menghapus):</div>
+                <div class="d-flex flex-wrap gap-3">
+                    @foreach ($katalog->images as $img)
+                        <label class="border rounded p-2 text-center bg-light" style="cursor:pointer;width:110px">
+                            <img src="{{ $img->url() }}" alt="{{ $katalog->nama }}" class="rounded mb-2" style="width:90px;height:75px;object-fit:cover">
+                            <div class="form-check d-flex justify-content-center align-items-center gap-1 m-0">
+                                <input type="checkbox" name="delete_images[]" value="{{ $img->id }}" class="form-check-input m-0">
+                                <span class="small text-danger">Hapus</span>
+                            </div>
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </div>
 </div>
 <hr>

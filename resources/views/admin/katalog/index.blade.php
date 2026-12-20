@@ -27,8 +27,14 @@
                     <tr>
                         <td>{{ $katalogs->firstItem() + $loop->index }}</td>
                         <td>
-                            @if ($p->gambar_url)
-                                <img src="{{ $p->gambar_url }}" alt="{{ $p->nama }}" width="48" height="48" style="object-fit:cover;border-radius:6px">
+                            @php($jumlahFoto = $p->images->count())
+                            @if ($jumlahFoto > 0 || $p->gambar_url)
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="{{ $p->primaryImageUrl() }}" alt="{{ $p->nama }}" width="48" height="48" style="object-fit:cover;border-radius:6px">
+                                    @if ($jumlahFoto > 1)
+                                        <span class="badge text-bg-secondary">+{{ $jumlahFoto - 1 }}</span>
+                                    @endif
+                                </div>
                             @else
                                 <span class="text-secondary">-</span>
                             @endif

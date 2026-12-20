@@ -22,6 +22,9 @@ class UserController extends Controller
         'unique'    => ':attribute sudah terdaftar.',
         'confirmed' => 'Konfirmasi password tidak sama.',
         'in'        => ':attribute tidak valid.',
+        'image'     => ':attribute harus berupa file gambar.',
+        'mimes'     => ':attribute harus berformat jpg, jpeg, png, atau webp.',
+        'avatar.max' => 'Ukuran foto profil maksimal 2 MB.',
     ];
 
     /**
@@ -51,6 +54,7 @@ class UserController extends Controller
             'email'    => 'required|email|unique:users,email',
             'role'     => ['required', Rule::in(User::ROLES)],
             'password' => 'required|min:8|confirmed',
+            'avatar'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ], $this->pesan);
 
         //dd($request->all());
@@ -58,6 +62,10 @@ class UserController extends Controller
         $data['email']    = $request->email;
         $data['role']     = $request->role;
         $data['password'] = Hash::make($request->password);
+
+        if ($request->hasFile('avatar')) {
+            $data['avatar'] = $request->file('avatar')->store('avatars', 'public');
+        }
 
         $user = User::create($data);
 
@@ -98,6 +106,7 @@ class UserController extends Controller
             'role'     => ['required', Rule::in(User::ROLES)],
             // saat edit, password boleh dikosongkan (berarti tidak diubah)
             'password' => 'nullable|min:8|confirmed',
+            'avatar'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ], $this->pesan);
 
         $user->name  = $request->name;
@@ -106,6 +115,10 @@ class UserController extends Controller
 
         if ($request->filled('password')) {
             $user->password = Hash::make($request->password);
+        }
+
+        if ($request->hasFile('avatar')) {
+            $user->replaceAvatar($request->file('avatar'));
         }
 
         $user->save();
@@ -119,6 +132,7 @@ class UserController extends Controller
     public function destroy(string $id)
     {
         $user = User::findOrFail($id);
+        $user->deleteStoredAvatar();
 
         $user->delete();
         return redirect()->route('user.index')->with('success', 'Data berhasil dihapus');

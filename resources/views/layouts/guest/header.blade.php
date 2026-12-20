@@ -23,7 +23,7 @@
 
                 <div class="profile-dropdown-wrap" id="guestProfileDropdown">
                     <button type="button" class="profile-trigger-btn" id="guestProfileBtn" aria-expanded="false" aria-haspopup="true">
-                        <img src="{{ Auth::user()->avatar ? asset(Auth::user()->avatar) : asset('adminassets/images/avatar/avatar-1.jpg') }}" alt="{{ Auth::user()->name }}" class="profile-avatar-img">
+                        <img src="{{ Auth::user()->avatarUrl() }}" alt="{{ Auth::user()->name }}" class="profile-avatar-img">
                         <span class="profile-name">{{ Auth::user()->name }}</span>
                     </button>
                     <div class="profile-menu" id="guestProfileMenu" role="menu">

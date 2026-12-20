@@ -6,7 +6,7 @@
 @section('content')
 <div class="card border-0 shadow-sm">
     <div class="card-body">
-        <form action="{{ route('katalog.store') }}" method="POST">
+        <form action="{{ route('katalog.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             @include('admin.katalog._form', ['katalog' => null])
             <a href="{{ route('katalog.index') }}" class="btn btn-light border">Batal</a>

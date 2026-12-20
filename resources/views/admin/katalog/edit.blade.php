@@ -6,7 +6,7 @@
 @section('content')
 <div class="card border-0 shadow-sm">
     <div class="card-body">
-        <form action="{{ route('katalog.update', $katalog) }}" method="POST">
+        <form action="{{ route('katalog.update', $katalog) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             @include('admin.katalog._form', ['katalog' => $katalog])

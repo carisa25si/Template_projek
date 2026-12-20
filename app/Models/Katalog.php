@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Katalog extends Model
 {
@@ -19,6 +20,30 @@ class Katalog extends Model
     public function kategori(): BelongsTo
     {
         return $this->belongsTo(Kategori::class);
+    }
+
+    /** Satu produk dapat memiliki banyak gambar hasil multiple upload. */
+    public function images(): HasMany
+    {
+        return $this->hasMany(KatalogImage::class)->orderBy('urutan')->orderBy('id');
+    }
+
+    /** Seluruh URL gambar produk (gabungan multiple upload dan gambar_url opsional). */
+    public function allImageUrls(): array
+    {
+        $urls = $this->images->map(fn (KatalogImage $img) => $img->url())->all();
+
+        if ($this->gambar_url) {
+            $urls[] = $this->gambar_url;
+        }
+
+        return $urls !== [] ? $urls : [asset('guestassets/images/joymaker.png')];
+    }
+
+    /** URL gambar utama produk untuk thumbnail admin / tampilan awal guest. */
+    public function primaryImageUrl(): string
+    {
+        return $this->allImageUrls()[0];
     }
 
     /** $katalog->harga_rupiah  => "Rp349.000" */

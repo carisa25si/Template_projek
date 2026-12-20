@@ -7,6 +7,8 @@
     <a class="side-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><i class="bi bi-house-door"></i>Dashboard</a>
     <a class="side-link" href="{{ route('dashboard') }}#orders"><i class="bi bi-bag"></i>Orders</a>
     <a class="side-link {{ request()->routeIs('produk.*') ? 'active' : '' }}" href="{{ route('produk.index') }}"><i class="bi bi-box-seam"></i>Produk</a>
+    <a class="side-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}" href="{{ route('kategori.index') }}"><i class="bi bi-tags"></i>Kategori</a>
+    <a class="side-link {{ request()->routeIs('katalog.*') ? 'active' : '' }}" href="{{ route('katalog.index') }}"><i class="bi bi-grid"></i>Produk Katalog</a>
     <a class="side-link" href="{{ route('dashboard') }}#revenue"><i class="bi bi-graph-up-arrow"></i>Analytics</a>
     <a class="side-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}" href="{{ route('pelanggan.index') }}"><i class="bi bi-people"></i>Pelanggan</a>
     <a class="side-link {{ request()->routeIs('diskon.*') ? 'active' : '' }}" href="{{ route('diskon.index') }}"><i class="bi bi-percent"></i>Diskon</a>

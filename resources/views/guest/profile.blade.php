@@ -7,7 +7,7 @@
     <div class="container">
         <div class="profile-card">
             <div class="profile-card-head">
-                <img src="{{ $user->avatar ? asset($user->avatar) : asset('adminassets/images/avatar/avatar-1.jpg') }}" alt="{{ $user->name }}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:1px solid var(--line)">
+                <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:1px solid var(--line)">
                 <div>
                     <h1 style="font-size:28px;margin-bottom:2px">{{ $user->name }}</h1>
                     <div style="color:var(--muted);font-size:14px">{{ $user->email }}</div>
@@ -16,9 +16,16 @@
                 </div>
             </div>
 
-            <form action="{{ route('profile.update') }}" method="POST">
+            <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
+                <div class="form-group">
+                    <label for="avatar">Update Photo Profile</label>
+                    <input type="file" id="avatar" name="avatar" accept="image/*" class="form-control @error('avatar') is-invalid @enderror">
+                    @error('avatar')
+                        <div class="invalid-text">{{ $message }}</div>
+                    @enderror
+                </div>
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}" class="form-control @error('name') is-invalid @enderror">

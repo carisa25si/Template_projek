@@ -26,7 +26,7 @@
 
 <div class="panel">
     <div class="panel-body">
-        <form action="{{ route('user.update', $dataUser->id) }}" method="POST">
+        <form action="{{ route('user.update', $dataUser->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             <div class="row mb-2">
@@ -70,6 +70,18 @@
                     <div class="mb-3">
                         <label for="password_confirmation" class="form-label">Confirm Password</label>
                         <input type="password" id="password_confirmation" name="password_confirmation" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="avatar" class="form-label">Photo Profile</label>
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <img src="{{ $dataUser->avatarUrl() }}" alt="{{ $dataUser->name }}" width="56" height="56" class="rounded-circle object-fit-cover border">
+                            <small class="text-secondary">Upload foto baru untuk mengganti photo profile.</small>
+                        </div>
+                        <input type="file" id="avatar" name="avatar" accept="image/*" class="form-control @error('avatar') is-invalid @enderror">
+                        <div class="form-text">Opsional. Format: JPG, PNG, WEBP (maks. 2 MB).</div>
+                        @error('avatar')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
             </div>

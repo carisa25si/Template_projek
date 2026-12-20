@@ -44,7 +44,9 @@ class GuestController extends Controller
             ->get();
 
         // Eloquent: produk, bisa difilter per kategori dan dicari
-        $produks = Katalog::with('kategori')
+        $relasi = Schema::hasTable('katalog_images') ? ['kategori', 'images'] : ['kategori'];
+
+        $produks = Katalog::with($relasi)
             ->when($slug, fn ($query) => $query->whereHas('kategori', fn ($k) => $k->where('slug', $slug)))
             ->when($cari, function ($query) use ($cari) {
                 $query->where(function ($q) use ($cari) {

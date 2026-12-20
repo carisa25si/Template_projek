@@ -16,7 +16,7 @@
 
             <div class="dropdown">
                 <button class="btn btn-link text-decoration-none d-flex align-items-center gap-2 p-1 text-dark dropdown-toggle profile-trigger" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <img src="{{ Auth::user()->avatar ? asset(Auth::user()->avatar) : asset('adminassets/images/avatar/avatar-1.jpg') }}" alt="{{ Auth::user()->name }}" width="34" height="34" class="rounded-circle object-fit-cover border">
+                    <img src="{{ Auth::user()->avatarUrl() }}" alt="{{ Auth::user()->name }}" width="34" height="34" class="rounded-circle object-fit-cover border">
                     <span class="fw-semibold small d-none d-sm-inline">{{ Auth::user()->name }}</span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3 py-2 mt-2" style="min-width: 240px;">

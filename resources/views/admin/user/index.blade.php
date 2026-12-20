@@ -28,6 +28,7 @@
         <table id="table-user" class="table table-hover">
             <thead>
                 <tr>
+                    <th>Foto</th>
                     <th>Name</th>
                     <th>Email</th>
                     <th>Password</th>
@@ -38,9 +39,12 @@
             <tbody>
                 @forelse($dataUser as $item)
                     <tr>
+                        <td>
+                            <img src="{{ $item->avatarUrl() }}" alt="{{ $item->name }}" width="40" height="40" class="rounded-circle object-fit-cover border">
+                        </td>
                         <td>{{ $item->name }}</td>
                         <td>{{ $item->email }}</td>
-                        <td class="text-break" style="max-width:320px">{{ $item->password }}</td>
+                        <td class="text-break" style="max-width:260px">{{ $item->password }}</td>
                         <td><span class="badge-soft bg-soft-blue">{{ $item->role ?? 'guest' }}</span></td>
                         <td class="text-nowrap">
                             <a href="{{ route('user.edit', $item->id) }}" class="btn btn-info btn-sm text-white">
@@ -58,7 +62,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-secondary py-4">Belum ada data user.</td>
+                        <td colspan="6" class="text-center text-secondary py-4">Belum ada data user.</td>
                     </tr>
                 @endforelse
             </tbody>
